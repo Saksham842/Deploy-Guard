@@ -89,7 +89,7 @@ export default function RepoHoverExpand({ repos }) {
   const canNext = safePage < totalPages - 1;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 md:-mb-16">
       {/* Row Pagination Controls when more than PER_ROW */}
       {repos.length > PER_ROW && (
         <div className="flex items-center justify-between">
@@ -117,10 +117,10 @@ export default function RepoHoverExpand({ repos }) {
         </div>
       )}
 
-      {/* Desktop Skiper HoverExpand Stage (tall 520px dark hairline accordion, up to 12 per row) */}
+      {/* Desktop Skiper HoverExpand Stage (full-bleed left, right, and bottom edges) */}
       <div
         onWheel={handleWheel}
-        className="hidden md:flex h-[520px] w-full flex-row items-stretch rounded-[24px] bg-[#1b222a] text-[#f5f4f1] border border-[#26251e]/15 overflow-hidden shadow-2xl select-none"
+        className="hidden md:flex md:w-screen md:relative md:left-1/2 md:-translate-x-1/2 h-[560px] flex-row items-stretch bg-[#1b222a] text-[#f5f4f1] border-t border-[#26251e]/15 overflow-hidden select-none"
       >
         {visibleRepos.map((repo, index) => {
           const isActive = index === activeIndex;
@@ -196,14 +196,16 @@ export default function RepoHoverExpand({ repos }) {
                         <span className="text-xs font-mono text-[#9e9d99] uppercase">Bundle</span>
                         <div className="font-mono text-sm font-semibold text-white">
                           {lastCheck.results.bundle_kb?.after ?? '—'} KB{' '}
-                          <span
-                            className={`text-xs ml-1.5 ${
-                              (lastCheck.results.bundle_kb?.delta ?? 0) <= 0 ? 'text-[#34d399]' : 'text-[#fb7185]'
-                            }`}
-                          >
-                            ({lastCheck.results.bundle_kb?.delta > 0 ? '+' : ''}
-                            {lastCheck.results.bundle_kb?.delta}%)
-                          </span>
+                          {lastCheck.results.bundle_kb?.delta != null && (
+                            <span
+                              className={`text-xs ml-1.5 ${
+                                lastCheck.results.bundle_kb.delta <= 0 ? 'text-[#34d399]' : 'text-[#fb7185]'
+                              }`}
+                            >
+                              ({lastCheck.results.bundle_kb.delta > 0 ? '+' : ''}
+                              {Number(lastCheck.results.bundle_kb.delta).toFixed(1)}%)
+                            </span>
+                          )}
                         </div>
                       </div>
 

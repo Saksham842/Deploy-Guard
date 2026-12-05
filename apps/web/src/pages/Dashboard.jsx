@@ -4,10 +4,9 @@ import { api } from '../api';
 import RepoHoverExpand from '../components/RepoHoverExpand';
 import GsapMagnetic from '../components/GsapMagnetic';
 
-function StatCard({ label, value, delta, accentBar }) {
+function StatCard({ label, value, delta }) {
   return (
-    <div className="dg-card p-5 relative overflow-hidden">
-      <div className={`absolute top-0 left-0 right-0 h-[3px] ${accentBar}`} />
+    <div className="dg-card p-5">
       <div className="text-xs font-semibold uppercase tracking-wider text-[#5a5850] mb-2">
         {label}
       </div>
@@ -170,28 +169,30 @@ export default function Dashboard() {
     {
       label: 'Monitored Repos',
       value: repos.length,
-      accentBar: 'bg-[#2456d6]',
-      delta: { text: `${repos.length} active workspaces`, dot: 'bg-[#2456d6]' },
+      delta: {
+        text: `${repos.length} active ${repos.length === 1 ? 'workspace' : 'workspaces'}`,
+        dot: 'bg-[#2456d6]',
+      },
     },
     {
       label: 'Passing Checks',
       value: passCount,
-      accentBar: 'bg-[#0fa86e]',
-      delta: { text: passCount > 0 ? 'Within thresholds' : 'No pass runs', dot: 'bg-[#0fa86e]' },
+      delta: {
+        text: passCount > 0 ? 'Within thresholds' : 'No passing runs',
+        dot: passCount > 0 ? 'bg-[#0fa86e]' : 'bg-[#5a5850]',
+      },
     },
     {
       label: 'Regressions Blocked',
       value: failCount,
-      accentBar: 'bg-[#d92d20]',
       delta: {
-        text: failCount > 0 ? `${failCount} PRs flagged` : 'Clean baseline',
+        text: failCount > 0 ? `${failCount} ${failCount === 1 ? 'PR' : 'PRs'} flagged` : 'Clean baseline',
         dot: failCount > 0 ? 'bg-[#d92d20]' : 'bg-[#0fa86e]',
       },
     },
     {
       label: 'Lifetime Checks',
       value: totalChecks,
-      accentBar: 'bg-[#26251e]',
       delta: { text: 'Automated CI runs', dot: 'bg-[#0891b2]' },
     },
   ];

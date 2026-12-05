@@ -49,9 +49,9 @@ export default function Navbar() {
           <Link
             to="/docs"
             aria-current={isDocsActive ? 'page' : undefined}
-            className="inline-flex items-center gap-2 px-4 min-h-[40px] rounded-full border border-[#26251e]/18 bg-white/80 hover:bg-white text-sm font-medium text-[#26251e] transition-colors"
+            className="dg-nav-link text-sm"
           >
-            <span>Docs</span>
+            Docs
           </Link>
 
           {username ? (
