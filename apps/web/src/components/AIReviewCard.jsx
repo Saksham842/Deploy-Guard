@@ -55,8 +55,7 @@ export default function AIReviewCard({ repoId }) {
   });
 
   return (
-    <div className="dg-card p-6 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#2456d6]" />
+    <div className="dg-card p-6">
 
       <div className="flex flex-wrap justify-between items-center gap-3 mb-5">
         <div>

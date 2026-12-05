@@ -93,11 +93,10 @@ export default function RepoDetail() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         <div className="lg:col-span-1 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
-          <div className="dg-card p-5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#2456d6]" />
+          <div className="dg-card p-5">
             <div className="text-xs font-mono uppercase text-[#5a5850]">Latest Bundle Size</div>
             <div className="font-mono text-2xl font-bold text-[#26251e] mt-1">
-              {lastCheck?.results?.bundle_kb?.after ? `${lastCheck.results.bundle_kb.after} KB` : '—'}
+              {lastCheck?.results?.bundle_kb?.after != null ? `${lastCheck.results.bundle_kb.after} KB` : '—'}
             </div>
             {lastCheck?.results?.bundle_kb?.delta != null && (
               <div
@@ -108,13 +107,12 @@ export default function RepoDetail() {
                 }`}
               >
                 {lastCheck.results.bundle_kb.delta > 0 ? '+' : ''}
-                {lastCheck.results.bundle_kb.delta.toFixed(1)}% vs baseline
+                {Number(lastCheck.results.bundle_kb.delta).toFixed(1)}% vs baseline
               </div>
             )}
           </div>
 
-          <div className="dg-card p-5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#0fa86e]" />
+          <div className="dg-card p-5">
             <div className="text-xs font-mono uppercase text-[#5a5850]">
               Pass Rate ({checks.length})
             </div>
@@ -126,8 +124,7 @@ export default function RepoDetail() {
             </div>
           </div>
 
-          <div className="dg-card p-5 relative overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#26251e]" />
+          <div className="dg-card p-5">
             <div className="text-xs font-mono uppercase text-[#5a5850]">Budget Tolerance</div>
             <div className="font-mono text-base font-bold text-[#2456d6] mt-1">
               ±{repo.threshold_config?.bundle_kb ?? 10}% bundle
