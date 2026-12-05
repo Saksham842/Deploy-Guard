@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Badge from './Badge';
 import RepoCard from './RepoCard';
 
-const PER_ROW = 8;
+const PER_ROW = 12;
 
 function formatRelativeTime(date) {
   const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
@@ -117,10 +117,10 @@ export default function RepoHoverExpand({ repos }) {
         </div>
       )}
 
-      {/* Desktop Skiper HoverExpand Stage (tall 520px dark hairline accordion) */}
+      {/* Desktop Skiper HoverExpand Stage (tall 520px dark hairline accordion, up to 12 per row) */}
       <div
         onWheel={handleWheel}
-        className="hidden md:flex h-[520px] w-full flex-row items-stretch rounded-[24px] bg-[#14191f] text-white border border-[#26251e]/15 overflow-hidden shadow-2xl select-none"
+        className="hidden md:flex h-[520px] w-full flex-row items-stretch rounded-[24px] bg-[#1b222a] text-[#f5f4f1] border border-[#26251e]/15 overflow-hidden shadow-2xl select-none"
       >
         {visibleRepos.map((repo, index) => {
           const isActive = index === activeIndex;
@@ -141,15 +141,15 @@ export default function RepoHoverExpand({ repos }) {
               }}
               className={`relative flex flex-row items-stretch border-r border-white/10 last:border-r-0 overflow-hidden cursor-pointer transition-all ${
                 isActive
-                  ? 'flex-[5_1_380px] max-w-[440px] bg-[#192028] cursor-default'
-                  : 'flex-[1_1_72px] min-w-[60px] bg-[#14191f] hover:bg-white/[0.03]'
+                  ? 'flex-[6_1_360px] max-w-[440px] bg-[#1e2630] cursor-default'
+                  : 'flex-[1_1_48px] min-w-[44px] bg-[#1b222a] hover:bg-[#242c35]'
               }`}
             >
               {/* Skiper Vertical Typography Rail */}
-              <div className="relative z-20 flex h-full w-[56px] min-w-[56px] flex-col justify-between items-center py-7 pointer-events-none shrink-0">
+              <div className="relative z-20 flex h-full w-[48px] min-w-[48px] flex-col justify-between items-center py-7 pointer-events-none shrink-0">
                 <span
                   className={`text-[11px] font-mono tracking-widest [writing-mode:vertical-rl] rotate-180 transition-opacity duration-300 ${
-                    isActive ? 'opacity-90 text-white font-medium' : 'opacity-0'
+                    isActive ? 'opacity-95 text-[#c9e4e1] font-medium' : 'opacity-0'
                   }`}
                 >
                   {lastCheck ? `PR #${lastCheck.pr_number}` : 'SETUP'}
@@ -161,7 +161,7 @@ export default function RepoHoverExpand({ repos }) {
                     className={`whitespace-nowrap [writing-mode:vertical-rl] rotate-180 transition-all duration-300 ${
                       isActive
                         ? 'text-base font-semibold text-white'
-                        : 'text-sm font-normal text-white/45 hover:text-white/80'
+                        : 'text-sm font-normal text-[#9e9d99] hover:text-white'
                     }`}
                   >
                     {repo.name}
@@ -172,7 +172,7 @@ export default function RepoHoverExpand({ repos }) {
               {/* Expanded Card Content (Basic details + Skiper floating action pill) */}
               <div
                 style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-                className={`relative flex-1 my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#1e2630] border border-white/10 p-6 flex flex-col justify-between transition-all duration-500 ${
+                className={`relative flex-1 my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#242c35] border border-white/10 p-6 flex flex-col justify-between transition-all duration-500 ${
                   isActive
                     ? 'opacity-100 scale-100 translate-x-0'
                     : 'opacity-0 scale-95 translate-x-4 pointer-events-none w-0 p-0 border-0 m-0'
@@ -192,7 +192,7 @@ export default function RepoHoverExpand({ repos }) {
 
                   {lastCheck?.results && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#14191f]/80 border border-white/8">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
                         <span className="text-xs font-mono text-[#9e9d99] uppercase">Bundle</span>
                         <div className="font-mono text-sm font-semibold text-white">
                           {lastCheck.results.bundle_kb?.after ?? '—'} KB{' '}
@@ -207,14 +207,14 @@ export default function RepoHoverExpand({ repos }) {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#14191f]/80 border border-white/8">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
                         <span className="text-xs font-mono text-[#9e9d99] uppercase">SQL Queries</span>
                         <div className="font-mono text-sm font-semibold text-white">
                           {lastCheck.results.query_count?.after ?? '—'}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#14191f]/80 border border-white/8">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
                         <span className="text-xs font-mono text-[#9e9d99] uppercase">API p95</span>
                         <div className="font-mono text-sm font-semibold text-white">
                           {lastCheck.results.api_p95_ms?.after ?? '—'} ms
@@ -237,7 +237,7 @@ export default function RepoHoverExpand({ repos }) {
                       >
                         <Link
                           to={`/repo/${repo.owner}/${repo.name}`}
-                          className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-black/50 hover:bg-[#2456d6] px-4 py-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-white transition-colors"
+                          className="inline-flex items-center gap-2 rounded-xl border border-[#2456d6]/50 bg-[#2456d6] hover:bg-[#1d46b0] px-4 py-2 text-[11px] font-mono font-semibold uppercase tracking-wider text-white transition-colors"
                         >
                           <span>Inspect Gate</span>
                           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
