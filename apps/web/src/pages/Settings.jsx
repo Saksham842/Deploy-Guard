@@ -2,6 +2,51 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { api } from '../api';
 
+function ThresholdField({ label, description, unit, id, value, onChange, min, max, presets }) {
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div>
+          <label htmlFor={id} className="text-base font-bold text-[#26251e] block">
+            {label}
+          </label>
+          <p className="text-sm text-[#5a5850] mt-0.5 max-w-lg">{description}</p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <input
+            id={id}
+            type="number"
+            min={min}
+            max={max}
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            className="w-24 min-h-[44px] px-3 rounded-xl bg-white border border-[#26251e]/20 font-mono text-sm font-bold text-[#26251e] text-right focus:outline-none focus:border-[#2456d6]"
+          />
+          <span className="text-xs font-mono text-[#5a5850]">{unit}</span>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-xs font-mono text-[#5a5850] mr-1">Presets:</span>
+        {presets.map((p) => (
+          <button
+            key={p}
+            type="button"
+            onClick={() => onChange(p)}
+            className={`px-3 min-h-[34px] rounded-full text-xs font-mono font-semibold cursor-pointer transition-colors ${
+              Number(value) === p
+                ? 'bg-[#2456d6] text-white'
+                : 'bg-[#dfdedb] text-[#26251e] hover:bg-[#d3d2ce]'
+            }`}
+          >
+            {p}%
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Settings() {
   const { owner, name } = useParams();
   const [thresholds, setThresholds] = useState({
@@ -32,9 +77,9 @@ export default function Settings() {
     try {
       await api.updateThresholds(owner, name, thresholds);
       setSaved(true);
-      setTimeout(() => setSaved(false), 3000);
+      setTimeout(() => setSaved(false), 3500);
     } catch (err) {
-      setError(err.message);
+      setError(err.message || 'Failed to update threshold parameters.');
     } finally {
       setSaving(false);
     }
@@ -48,142 +93,134 @@ export default function Settings() {
   }
 
   return (
-    <div className="max-w-[580px] space-y-6">
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 text-xs font-mono text-[#8B92A0]">
-        <Link to="/dashboard" className="hover:text-[#4C8DFF]">repos</Link>
+    <div className="max-w-[760px] mx-auto space-y-7">
+      <div className="flex items-center gap-2 text-xs font-mono text-[#5a5850]">
+        <Link to="/dashboard" className="hover:text-[#2456d6] underline">
+          workspaces
+        </Link>
         <span>/</span>
-        <Link to={`/repo/${owner}/${name}`} className="hover:text-[#4C8DFF]">{owner}/{name}</Link>
+        <Link to={`/repo/${owner}/${name}`} className="hover:text-[#2456d6] underline">
+          {owner}/{name}
+        </Link>
         <span>/</span>
-        <span className="text-[#E8EAED]">thresholds</span>
+        <span className="text-[#26251e] font-semibold">thresholds</span>
       </div>
 
-      <div className="border-b border-[#252B32] pb-4">
-        <h1 className="text-xl font-bold tracking-tight text-[#E8EAED] mb-1">
-          Configure thresholds
-        </h1>
-        <p className="text-[#8B92A0] text-xs">
-          Checks fail automatically on pull requests when performance deltas exceed these limits.
-        </p>
+      <div className="pb-5 border-b border-[#26251e]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#26251e] mb-1">
+            Quality Gate Thresholds
+          </h1>
+          <p className="text-sm text-[#5a5850]">
+            Pull requests exceeding these tolerances receive a blocking GitHub Check Run.
+          </p>
+        </div>
+
+        <Link to={`/repo/${owner}/${name}`} className="dg-btn dg-btn-secondary text-xs min-h-[40px] self-start">
+          ← Back to repo
+        </Link>
       </div>
 
       {loading ? (
-        <div className="space-y-3">
+        <div className="space-y-4">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="skeleton h-20 w-full" />
+            <div key={i} className="dg-card p-6 h-36">
+              <div className="skeleton h-5 w-48 mb-3" />
+              <div className="skeleton h-4 w-full" />
+            </div>
           ))}
         </div>
       ) : (
-        <form onSubmit={handleSave} className="space-y-4">
-          <div className="bg-[#161A1F] border border-[#252B32] rounded-lg p-4">
+        <form onSubmit={handleSave} className="space-y-5">
+          <div className="dg-card p-6 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#2456d6]" />
             <ThresholdField
               label="Bundle Size Regression Gate"
-              description="Maximum allowable % increase in total bundle size relative to base branch"
-              unit="% delta"
+              description="Maximum allowable % increase in total client bundle size relative to the target branch baseline."
+              unit="% tolerance"
               id="bundle_kb"
               value={thresholds.bundle_kb}
               onChange={(v) => handleChange('bundle_kb', v)}
               min={1}
               max={100}
+              presets={[5, 10, 15, 25]}
             />
           </div>
 
-          <div className="bg-[#161A1F] border border-[#252B32] rounded-lg p-4 space-y-3">
+          <div className="dg-card p-6 relative overflow-hidden space-y-5">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#0891b2]" />
             <ThresholdField
-              label="Database Query Count Gate"
-              description="Maximum allowable % increase in database queries executed during test suites"
-              unit="% delta"
+              label="Database Query Spike Gate"
+              description="Maximum allowable % increase in database queries executed during integration test runs."
+              unit="% tolerance"
               id="query_count"
               value={thresholds.query_count}
               onChange={(v) => handleChange('query_count', v)}
               min={1}
               max={100}
+              presets={[10, 20, 30, 50]}
             />
-            <div className="pt-2 border-t border-[#1B2026] flex items-center justify-between text-xs">
-              <span className="text-[#8B92A0]">Enable query count tracking</span>
-              <label className="relative inline-flex items-center cursor-pointer">
+
+            <div className="pt-4 border-t border-[#26251e]/10 flex items-center justify-between gap-4">
+              <div>
+                <span className="text-sm font-semibold text-[#26251e] block">
+                  Enable query count tracking
+                </span>
+                <span className="text-xs text-[#5a5850]">
+                  Instruments test suite runners with SQL query counting interceptors.
+                </span>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer shrink-0">
                 <input
                   type="checkbox"
                   checked={thresholds.query_tracking_enabled === true}
                   onChange={(e) => handleChange('query_tracking_enabled', e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-[#252B32] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4C8DFF]"></div>
+                <div className="w-11 h-6 bg-[#d3d2ce] border border-[#26251e]/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#2456d6]" />
               </label>
             </div>
           </div>
 
-          <div className="bg-[#161A1F] border border-[#252B32] rounded-lg p-4">
+          <div className="dg-card p-6 relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#0fa86e]" />
             <ThresholdField
-              label="API Latency Gate (p95)"
-              description="Maximum allowable % increase in 95th percentile endpoint response time"
-              unit="% delta"
+              label="API Latency Gate (p95 Response Time)"
+              description="Maximum allowable % increase in 95th percentile endpoint response time across benchmark requests."
+              unit="% tolerance"
               id="api_p95_ms"
               value={thresholds.api_p95_ms}
               onChange={(v) => handleChange('api_p95_ms', v)}
               min={1}
               max={200}
+              presets={[25, 50, 100, 200]}
             />
           </div>
 
           {error && (
-            <div className="bg-[rgba(240,96,90,0.08)] border border-[rgba(240,96,90,0.3)] rounded-lg p-3 text-[#F0605A] text-xs font-mono">
-              ⚠️ {error}
+            <div className="p-4 rounded-xl bg-[#d92d20]/10 border border-[#d92d20]/30 text-sm text-[#b42318]">
+              {error}
             </div>
           )}
 
           {saved && (
-            <div className="bg-[rgba(61,214,140,0.08)] border border-[rgba(61,214,140,0.3)] rounded-lg p-3 text-[#3DD68C] text-xs font-mono">
-              ✓ Thresholds updated — will apply to all subsequent checks
+            <div className="p-4 rounded-xl bg-[#0fa86e]/10 border border-[#0fa86e]/30 text-sm text-[#0b7a50]">
+              Quality gate thresholds saved. New tolerances will apply to subsequent pull request runs.
             </div>
           )}
 
-          <div className="flex items-center gap-3 pt-2">
+          <div className="pt-2">
             <button
               id="save-thresholds-btn"
               type="submit"
-              className="btn btn-primary text-xs"
               disabled={saving}
+              className="dg-btn dg-btn-primary w-full sm:w-auto disabled:opacity-50"
             >
-              {saving ? 'Saving…' : 'Save thresholds'}
+              {saving ? 'Saving configuration...' : 'Save gate configuration'}
             </button>
-            <Link to={`/repo/${owner}/${name}`} className="btn btn-ghost text-xs">
-              Cancel
-            </Link>
           </div>
         </form>
       )}
-    </div>
-  );
-}
-
-function ThresholdField({ label, description, unit, id, value, onChange, min, max }) {
-  return (
-    <div>
-      <label htmlFor={id} className="block font-semibold text-xs text-[#E8EAED] mb-0.5">
-        {label}
-      </label>
-      <p className="text-[#8B92A0] text-[11px] mb-3">{description}</p>
-      <div className="flex items-center gap-3">
-        <input
-          id={id}
-          type="number"
-          className="input max-w-[90px] font-mono text-xs"
-          value={value ?? 0}
-          min={min}
-          max={max}
-          onChange={(e) => onChange(e.target.value)}
-        />
-        <span className="text-[#8B92A0] text-xs font-mono">{unit}</span>
-        <input
-          type="range"
-          min={min}
-          max={max}
-          value={value ?? 0}
-          onChange={(e) => onChange(e.target.value)}
-          className="flex-1 accent-[#4C8DFF]"
-        />
-      </div>
     </div>
   );
 }

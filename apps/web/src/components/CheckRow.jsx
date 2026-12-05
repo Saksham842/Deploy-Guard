@@ -8,21 +8,15 @@ export default function CheckRow({ check, owner, name }) {
   const isPass = check.status === 'pass';
   const isFail = check.status === 'fail';
 
-  const stripeColor = isPass
-    ? '#10B981'
-    : isFail
-    ? '#F43F5E'
-    : '#F59E0B';
+  const stripeColor = isPass ? '#0fa86e' : isFail ? '#d92d20' : '#d97706';
 
-  const deltaStr = delta != null
-    ? `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%`
-    : '—';
-
-  const deltaClass = delta != null
-    ? delta > 0
-      ? 'bg-rose-950/40 text-rose-400 border border-rose-500/30 font-bold'
-      : 'bg-emerald-950/40 text-emerald-400 border border-emerald-500/30 font-bold'
-    : 'text-[#9CA3AF]';
+  const deltaStr = delta != null ? `${delta > 0 ? '+' : ''}${delta.toFixed(1)}%` : '—';
+  const deltaClass =
+    delta != null
+      ? delta > 0
+        ? 'bg-[#d92d20]/10 text-[#b42318]'
+        : 'bg-[#0fa86e]/10 text-[#0b7a50]'
+      : 'text-[#5a5850]';
 
   const date = new Date(check.created_at).toLocaleDateString('en-US', {
     month: 'short',
@@ -38,91 +32,81 @@ export default function CheckRow({ check, owner, name }) {
     <>
       <tr
         onClick={() => setExpanded(!expanded)}
-        className="cursor-pointer transition-colors duration-150 hover:bg-white/[0.03] border-b border-white/[0.06]"
+        className="cursor-pointer transition-colors hover:bg-[#dfdedb]/50 border-b border-[#26251e]/10"
         style={{ borderLeft: `3px solid ${stripeColor}` }}
       >
-        <td className="font-mono text-xs">
+        <td className="py-3.5 px-4 font-mono text-xs">
           <a
             href={`https://github.com/${owner}/${name}/pull/${check.pr_number}`}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="text-cyan-300 hover:text-white font-bold bg-cyan-950/30 hover:bg-cyan-900/40 px-2 py-0.5 rounded border border-cyan-500/30 transition-all inline-block"
+            className="text-[#2456d6] hover:underline font-semibold"
           >
             #{check.pr_number}
           </a>
         </td>
-        <td>
+        <td className="py-3.5 px-4">
           <Badge status={check.status} />
         </td>
-        <td>
-          <span className={`font-mono text-xs px-2 py-0.5 rounded inline-block ${deltaClass}`}>
+        <td className="py-3.5 px-4">
+          <span className={`font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full inline-block ${deltaClass}`}>
             {deltaStr}
           </span>
         </td>
-        <td className="text-xs">
+        <td className="py-3.5 px-4 text-xs">
           {topCause ? (
-            <span className="font-mono text-[#E5E7EB] bg-white/[0.04] px-2 py-0.5 rounded border border-white/[0.08]">
-              {topCause.cause_type}
-              <span className="text-[#9CA3AF] ml-1.5 font-sans">
-                ({Math.round(topCause.confidence * 100)}%)
-              </span>
+            <span className="font-mono text-[#26251e] bg-[#dfdedb] px-2.5 py-0.5 rounded border border-[#26251e]/12">
+              {topCause.cause_type} ({Math.round(topCause.confidence * 100)}%)
             </span>
           ) : (
-            <span className="text-[#9CA3AF] font-mono text-[11px]">—</span>
+            <span className="text-[#5a5850] font-mono">—</span>
           )}
         </td>
-        <td className="text-right font-mono text-[11px] text-[#9CA3AF]">
-          <span className="mr-3">{date}</span>
-          <motion.span
-            animate={{ rotate: expanded ? 90 : 0 }}
-            transition={{ duration: 0.2 }}
-            className="inline-block text-violet-400 font-bold"
-          >
-            ›
-          </motion.span>
+        <td className="py-3.5 px-4 text-right font-mono text-xs text-[#5a5850]">
+          <span className="mr-2">{date}</span>
+          <span className="inline-block font-bold text-[#2456d6]">{expanded ? '▾' : '›'}</span>
         </td>
       </tr>
 
-      {/* Smooth Spring Expanding Cause Details with Framer Motion */}
       <AnimatePresence>
         {expanded && (
           <tr>
-            <td colSpan={5} className="p-0 border-b border-white/[0.08]">
+            <td colSpan={5} className="p-0 border-b border-[#26251e]/10">
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden"
               >
-                <div className="bg-[#090B10] border-l-[3px] border-l-violet-500 px-5 py-4 text-xs space-y-3">
-                  <div className="flex items-center gap-4 text-[#9CA3AF] font-mono text-[11px] flex-wrap">
-                    <span>Head: <code className="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">{check.head_sha?.slice(0, 7)}</code></span>
-                    <span>Base: <code className="text-white bg-white/[0.08] px-1.5 py-0.5 rounded">{check.base_sha?.slice(0, 7)}</code></span>
+                <div className="bg-[#dfdedb]/60 border-l-[3px] border-l-[#2456d6] px-6 py-4 text-xs space-y-2.5">
+                  <div className="flex flex-wrap items-center gap-4 text-[#5a5850] font-mono">
                     {check.results?.bundle_kb && (
-                      <span className="text-[#E5E7EB]">
-                        Size: <strong className="text-white">{check.results.bundle_kb.after ?? '—'} KB</strong> (was {check.results.bundle_kb.before ?? '—'} KB)
+                      <span>
+                        Bundle: {check.results.bundle_kb.before} KB → {check.results.bundle_kb.after} KB
+                      </span>
+                    )}
+                    {check.results?.query_count && (
+                      <span>
+                        Queries: {check.results.query_count.before} → {check.results.query_count.after}
+                      </span>
+                    )}
+                    {check.results?.api_p95_ms && (
+                      <span>
+                        API p95: {check.results.api_p95_ms.before}ms → {check.results.api_p95_ms.after}ms
                       </span>
                     )}
                   </div>
 
-                  {causes.length > 0 ? (
-                    <div className="space-y-1.5 pt-1 border-t border-white/[0.06]">
-                      <div className="text-[10px] font-bold text-violet-400 uppercase tracking-wider">
-                        Identified Regression Factors
-                      </div>
-                      {causes.map((c, i) => (
-                        <div key={i} className="flex items-start gap-2 text-white">
-                          <span className="font-mono text-amber-400 font-bold">•</span>
-                          <span className="font-mono text-xs text-amber-300 bg-amber-950/30 px-1.5 py-0.5 rounded border border-amber-500/20">{c.cause_type}:</span>
-                          <span className="text-[#9CA3AF]">{c.detail || 'Detected from commit heuristics and dependency diff'}</span>
+                  {causes.length > 0 && (
+                    <div className="space-y-1.5 pt-1">
+                      {causes.map((cause, idx) => (
+                        <div key={idx} className="text-[#26251e]">
+                          <span className="font-mono font-semibold text-[#2456d6]">{cause.cause_type}:</span>{' '}
+                          <span>{cause.detail}</span>
                         </div>
                       ))}
-                    </div>
-                  ) : (
-                    <div className="text-[#9CA3AF] italic text-[11px]">
-                      No regression factors flagged for this check run.
                     </div>
                   )}
                 </div>

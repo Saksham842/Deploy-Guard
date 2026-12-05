@@ -155,11 +155,11 @@ export default function ThreeCanvas({ className = '' }) {
 
     // 8. Animation Loop
     let animId;
-    const clock = new THREE.Clock();
+    const startTime = performance.now();
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
-      const elapsedTime = clock.getElapsedTime();
+      const elapsedTime = (performance.now() - startTime) * 0.001;
 
       // Smooth mouse damping
       mouseX += (targetX - mouseX) * 0.05;
