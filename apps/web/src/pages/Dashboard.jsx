@@ -4,25 +4,6 @@ import { api } from '../api';
 import RepoHoverExpand from '../components/RepoHoverExpand';
 import GsapMagnetic from '../components/GsapMagnetic';
 
-function StatCard({ label, value, delta }) {
-  return (
-    <div className="dg-card p-5">
-      <div className="text-xs font-semibold uppercase tracking-wider text-[#5a5850] mb-2">
-        {label}
-      </div>
-      <div className="text-3xl font-bold font-mono text-[#26251e] tracking-tight leading-none mb-2">
-        {value}
-      </div>
-      {delta && (
-        <div className="flex items-center gap-1.5 text-xs font-medium text-[#5a5850]">
-          <span className={`w-2 h-2 rounded-full ${delta.dot}`} />
-          <span>{delta.text}</span>
-        </div>
-      )}
-    </div>
-  );
-}
-
 function SearchInput({ value, onChange }) {
   return (
     <div className="relative w-full sm:w-72">
@@ -165,38 +146,6 @@ export default function Dashboard() {
   });
   const mostActiveId = sortedRepos[0]?.id;
 
-  const stats = [
-    {
-      label: 'Monitored Repos',
-      value: repos.length,
-      delta: {
-        text: `${repos.length} active ${repos.length === 1 ? 'workspace' : 'workspaces'}`,
-        dot: 'bg-[#2456d6]',
-      },
-    },
-    {
-      label: 'Passing Checks',
-      value: passCount,
-      delta: {
-        text: passCount > 0 ? 'Within thresholds' : 'No passing runs',
-        dot: passCount > 0 ? 'bg-[#0fa86e]' : 'bg-[#5a5850]',
-      },
-    },
-    {
-      label: 'Regressions Blocked',
-      value: failCount,
-      delta: {
-        text: failCount > 0 ? `${failCount} ${failCount === 1 ? 'PR' : 'PRs'} flagged` : 'Clean baseline',
-        dot: failCount > 0 ? 'bg-[#d92d20]' : 'bg-[#0fa86e]',
-      },
-    },
-    {
-      label: 'Lifetime Checks',
-      value: totalChecks,
-      delta: { text: 'Automated CI runs', dot: 'bg-[#0891b2]' },
-    },
-  ];
-
   function handleLoadDemo() {
     localStorage.setItem('dg_token', 'demo_token');
     setLoading(true);
@@ -220,9 +169,14 @@ export default function Dashboard() {
               Workspaces
             </h1>
             {!loading && (
-              <span className="px-3 py-1 rounded-full bg-[#2456d6]/10 text-[#2456d6] border border-[#2456d6]/25 text-xs font-mono font-semibold">
-                {repos.length} Active
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-[#2456d6]/10 text-[#2456d6] border border-[#2456d6]/25 text-xs font-mono font-semibold">
+                  {repos.length} Active
+                </span>
+                <span className="px-3 py-1 rounded-full bg-[#f1f3f5] text-[#26251e] border border-[#26251e]/12 text-xs font-mono font-semibold">
+                  {totalChecks} Lifetime Checks
+                </span>
+              </div>
             )}
           </div>
           <p className="text-sm sm:text-base text-[#5a5850]">
@@ -244,12 +198,6 @@ export default function Dashboard() {
           </a>
         </GsapMagnetic>
       </motion.div>
-
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        {stats.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
-        ))}
-      </div>
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
         <div className="flex items-center gap-1 p-1 rounded-full bg-[#d3d2ce]/70 border border-[#26251e]/10 overflow-x-auto">

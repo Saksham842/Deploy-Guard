@@ -117,10 +117,10 @@ export default function RepoHoverExpand({ repos }) {
         </div>
       )}
 
-      {/* Desktop Skiper HoverExpand Stage (full-bleed left, right, and bottom edges) */}
+      {/* Desktop Skiper HoverExpand Stage (full-bleed white/porcelain hairline accordion) */}
       <div
         onWheel={handleWheel}
-        className="hidden md:flex md:w-screen md:relative md:left-1/2 md:-translate-x-1/2 h-[560px] flex-row items-stretch bg-[#1b222a] text-[#f5f4f1] border-t border-[#26251e]/15 overflow-hidden select-none"
+        className="hidden md:flex md:w-screen md:relative md:left-1/2 md:-translate-x-1/2 h-[560px] flex-row items-stretch bg-[#f1f3f5] text-[#26251e] border-t border-[#26251e]/12 overflow-hidden select-none"
       >
         {visibleRepos.map((repo, index) => {
           const isActive = index === activeIndex;
@@ -139,17 +139,17 @@ export default function RepoHoverExpand({ repos }) {
                 transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
                 transitionDuration: '650ms',
               }}
-              className={`relative flex flex-row items-stretch border-r border-white/10 last:border-r-0 overflow-hidden cursor-pointer transition-all ${
+              className={`relative flex flex-row items-stretch border-r border-[#26251e]/10 last:border-r-0 overflow-hidden cursor-pointer transition-all ${
                 isActive
-                  ? 'flex-[6_1_360px] max-w-[440px] bg-[#1e2630] cursor-default'
-                  : 'flex-[1_1_48px] min-w-[44px] bg-[#1b222a] hover:bg-[#242c35]'
+                  ? 'flex-[6_1_360px] max-w-[440px] bg-white cursor-default'
+                  : 'flex-[1_1_48px] min-w-[44px] bg-[#f1f3f5] hover:bg-[#fafbfc]'
               }`}
             >
               {/* Skiper Vertical Typography Rail */}
               <div className="relative z-20 flex h-full w-[48px] min-w-[48px] flex-col justify-between items-center py-7 pointer-events-none shrink-0">
                 <span
                   className={`text-[11px] font-mono tracking-widest [writing-mode:vertical-rl] rotate-180 transition-opacity duration-300 ${
-                    isActive ? 'opacity-95 text-[#c9e4e1] font-medium' : 'opacity-0'
+                    isActive ? 'opacity-95 text-[#2456d6] font-semibold' : 'opacity-0'
                   }`}
                 >
                   {lastCheck ? `PR #${lastCheck.pr_number}` : 'SETUP'}
@@ -160,8 +160,8 @@ export default function RepoHoverExpand({ repos }) {
                   <span
                     className={`whitespace-nowrap [writing-mode:vertical-rl] rotate-180 transition-all duration-300 ${
                       isActive
-                        ? 'text-base font-semibold text-white'
-                        : 'text-sm font-normal text-[#9e9d99] hover:text-white'
+                        ? 'text-base font-semibold text-[#26251e]'
+                        : 'text-sm font-normal text-[#5a5850] hover:text-[#26251e]'
                     }`}
                   >
                     {repo.name}
@@ -172,7 +172,7 @@ export default function RepoHoverExpand({ repos }) {
               {/* Expanded Card Content (Basic details + Skiper floating action pill) */}
               <div
                 style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-                className={`relative flex-1 my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#242c35] border border-white/10 p-6 flex flex-col justify-between transition-all duration-500 ${
+                className={`relative flex-1 my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#fafbfc] border border-[#26251e]/12 p-6 flex flex-col justify-between transition-all duration-500 ${
                   isActive
                     ? 'opacity-100 scale-100 translate-x-0'
                     : 'opacity-0 scale-95 translate-x-4 pointer-events-none w-0 p-0 border-0 m-0'
@@ -180,26 +180,26 @@ export default function RepoHoverExpand({ repos }) {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="font-mono text-xs text-[#9e9d99]">
+                    <span className="font-mono text-xs text-[#5a5850]">
                       {repo.owner} / {repo.build_tool || 'ci'}
                     </span>
                     {lastCheck && <Badge status={lastCheck.status} />}
                   </div>
 
-                  <h3 className="text-2xl font-semibold tracking-tight text-white mb-6 truncate">
+                  <h3 className="text-2xl font-semibold tracking-tight text-[#26251e] mb-6 truncate">
                     {repo.name}
                   </h3>
 
                   {lastCheck?.results && (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
-                        <span className="text-xs font-mono text-[#9e9d99] uppercase">Bundle</span>
-                        <div className="font-mono text-sm font-semibold text-white">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#26251e]/10">
+                        <span className="text-xs font-mono text-[#5a5850] uppercase">Bundle</span>
+                        <div className="font-mono text-sm font-semibold text-[#26251e]">
                           {lastCheck.results.bundle_kb?.after ?? '—'} KB{' '}
                           {lastCheck.results.bundle_kb?.delta != null && (
                             <span
                               className={`text-xs ml-1.5 ${
-                                lastCheck.results.bundle_kb.delta <= 0 ? 'text-[#34d399]' : 'text-[#fb7185]'
+                                lastCheck.results.bundle_kb.delta <= 0 ? 'text-[#0b7a50]' : 'text-[#b42318]'
                               }`}
                             >
                               ({lastCheck.results.bundle_kb.delta > 0 ? '+' : ''}
@@ -209,16 +209,16 @@ export default function RepoHoverExpand({ repos }) {
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
-                        <span className="text-xs font-mono text-[#9e9d99] uppercase">SQL Queries</span>
-                        <div className="font-mono text-sm font-semibold text-white">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#26251e]/10">
+                        <span className="text-xs font-mono text-[#5a5850] uppercase">SQL Queries</span>
+                        <div className="font-mono text-sm font-semibold text-[#26251e]">
                           {lastCheck.results.query_count?.after ?? '—'}
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#1b222a]/90 border border-white/8">
-                        <span className="text-xs font-mono text-[#9e9d99] uppercase">API p95</span>
-                        <div className="font-mono text-sm font-semibold text-white">
+                      <div className="flex items-center justify-between p-3.5 rounded-xl bg-white border border-[#26251e]/10">
+                        <span className="text-xs font-mono text-[#5a5850] uppercase">API p95</span>
+                        <div className="font-mono text-sm font-semibold text-[#26251e]">
                           {lastCheck.results.api_p95_ms?.after ?? '—'} ms
                         </div>
                       </div>
@@ -227,7 +227,7 @@ export default function RepoHoverExpand({ repos }) {
                 </div>
 
                 <div className="flex items-center justify-between pt-4">
-                  <span className="font-mono text-[11px] text-[#9e9d99]">{timeAgo}</span>
+                  <span className="font-mono text-[11px] text-[#5a5850]">{timeAgo}</span>
 
                   <AnimatePresence>
                     {isActive && (
