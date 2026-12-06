@@ -131,15 +131,15 @@ export default function RepoHoverExpand({ repos }) {
             status === 'pass' ? 'bg-[#0fa86e]' : status === 'fail' ? 'bg-[#d92d20]' : 'bg-[#2456d6]';
 
           return (
-            <motion.div
+            <div
               key={repo.id}
               onMouseEnter={() => setActiveIndex(index)}
               onClick={() => setActiveIndex(index)}
               style={{
                 transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                transitionDuration: '650ms',
+                transitionDuration: '420ms',
               }}
-              className={`relative flex flex-row items-stretch border-r border-[#26251e]/10 last:border-r-0 overflow-hidden cursor-pointer transition-all ${
+              className={`relative flex flex-row items-stretch border-r border-[#26251e]/10 last:border-r-0 overflow-hidden cursor-pointer transition-[flex-grow,background-color] will-change-[flex-grow] ${
                 isActive
                   ? 'flex-[6_1_360px] max-w-[440px] bg-white cursor-default'
                   : 'flex-[1_1_48px] min-w-[44px] bg-[#f1f3f5] hover:bg-[#fafbfc]'
@@ -148,7 +148,7 @@ export default function RepoHoverExpand({ repos }) {
               {/* Skiper Vertical Typography Rail */}
               <div className="relative z-20 flex h-full w-[48px] min-w-[48px] flex-col justify-between items-center py-7 pointer-events-none shrink-0">
                 <span
-                  className={`text-[11px] font-mono tracking-widest [writing-mode:vertical-rl] rotate-180 transition-opacity duration-300 ${
+                  className={`text-[11px] font-mono tracking-widest [writing-mode:vertical-rl] rotate-180 transition-opacity duration-200 ${
                     isActive ? 'opacity-95 text-[#2456d6] font-semibold' : 'opacity-0'
                   }`}
                 >
@@ -158,7 +158,7 @@ export default function RepoHoverExpand({ repos }) {
                 <div className="mt-auto flex flex-col items-center gap-3">
                   <span className={`w-2 h-2 rounded-full ${statusDot}`} />
                   <span
-                    className={`whitespace-nowrap [writing-mode:vertical-rl] rotate-180 transition-all duration-300 ${
+                    className={`whitespace-nowrap [writing-mode:vertical-rl] rotate-180 transition-colors duration-200 ${
                       isActive
                         ? 'text-base font-semibold text-[#26251e]'
                         : 'text-sm font-normal text-[#5a5850] hover:text-[#26251e]'
@@ -169,13 +169,13 @@ export default function RepoHoverExpand({ repos }) {
                 </div>
               </div>
 
-              {/* Expanded Card Content (Dark card inside light accordion rails) */}
+              {/* Expanded Card Content (GPU opacity/transform only — zero layout reflow) */}
               <div
                 style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
-                className={`relative flex-1 my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#1b222a] text-[#f5f4f1] border border-[#26251e]/15 p-6 flex flex-col justify-between transition-all duration-500 ${
+                className={`relative flex-1 min-w-[290px] my-3.5 mr-3.5 ml-0.5 rounded-2xl overflow-hidden bg-[#1b222a] text-[#f5f4f1] border border-[#26251e]/15 p-6 flex flex-col justify-between transition-[opacity,transform] duration-300 ${
                   isActive
                     ? 'opacity-100 scale-100 translate-x-0'
-                    : 'opacity-0 scale-95 translate-x-4 pointer-events-none w-0 p-0 border-0 m-0'
+                    : 'opacity-0 scale-[0.97] translate-x-3 pointer-events-none'
                 }`}
               >
                 <div>
@@ -252,7 +252,7 @@ export default function RepoHoverExpand({ repos }) {
                   </AnimatePresence>
                 </div>
               </div>
-            </motion.div>
+            </div>
           );
         })}
       </div>
