@@ -1,21 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import Badge from './Badge';
-import RepoCard from './RepoCard';
+import Badge from '../ui/Badge';
+import RepoCard, { formatRelativeTime } from './RepoCard';
 
 const PER_ROW = 12;
-
-function formatRelativeTime(date) {
-  const diffSec = Math.floor((Date.now() - date.getTime()) / 1000);
-  const diffMin = Math.floor(diffSec / 60);
-  const diffHours = Math.floor(diffMin / 60);
-  const diffDays = Math.floor(diffHours / 24);
-  if (diffDays > 0) return `${diffDays}d ago`;
-  if (diffHours > 0) return `${diffHours}h ago`;
-  if (diffMin > 0) return `${diffMin}m ago`;
-  return 'Just now';
-}
 
 export default function RepoHoverExpand({ repos }) {
   const [page, setPage] = useState(0);

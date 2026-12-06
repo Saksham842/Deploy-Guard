@@ -165,7 +165,12 @@ export default function Docs() {
 
   return (
     <div className="space-y-8">
-      <div className="pb-6 border-b border-[#26251e]/12">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="pb-6 border-b border-[#26251e]/12"
+      >
         <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#2456d6] mb-2">
           Documentation
         </div>
@@ -175,9 +180,16 @@ export default function Docs() {
         <p className="text-base text-[#5a5850] max-w-2xl">
           Setup guides, GitHub Actions workflow templates, baseline delta math, and Groq AI causation rules.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Documentation sections">
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.38, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-wrap gap-2"
+        role="tablist"
+        aria-label="Documentation sections"
+      >
         {SECTIONS.map((sec) => {
           const isActive = activeSection === sec.id;
           return (
@@ -197,7 +209,7 @@ export default function Docs() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
 
       <AnimatePresence mode="wait">
         <motion.div

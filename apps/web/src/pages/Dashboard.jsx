@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../api';
-import RepoHoverExpand from '../components/RepoHoverExpand';
-import GsapMagnetic from '../components/GsapMagnetic';
+import RepoHoverExpand from '../components/repos/RepoHoverExpand';
+import GsapMagnetic from '../components/ui/GsapMagnetic';
 
 function SearchInput({ value, onChange }) {
   return (
@@ -199,7 +199,12 @@ export default function Dashboard() {
         </GsapMagnetic>
       </motion.div>
 
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
+      >
         <div className="flex items-center gap-1 p-1 rounded-full bg-[#d3d2ce]/70 border border-[#26251e]/10 overflow-x-auto">
           <FilterTab label={`All (${repos.length})`} active={activeTab === 'all'} onClick={() => setActiveFilterTab('all')} />
           <FilterTab label={`Passing (${passCount})`} active={activeTab === 'passing'} onClick={() => setActiveFilterTab('passing')} />
@@ -208,7 +213,7 @@ export default function Dashboard() {
         </div>
 
         <SearchInput value={searchQuery} onChange={setSearchQuery} />
-      </div>
+      </motion.div>
 
       {loading && <SkeletonGrid />}
       {!loading && error && (
@@ -220,7 +225,13 @@ export default function Dashboard() {
         <EmptyState isSearch={Boolean(searchQuery) || activeTab !== 'all'} onLoadDemo={handleLoadDemo} />
       )}
       {!loading && !error && sortedRepos.length > 0 && (
-        <RepoHoverExpand repos={sortedRepos} />
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <RepoHoverExpand repos={sortedRepos} />
+        </motion.div>
       )}
     </div>
   );

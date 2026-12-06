@@ -159,8 +159,12 @@ export default function ContiantSections() {
   return (
     <section id="features" className="bg-[#fafbfc] py-10 lg:py-14">
       <div className="w-full max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div
+        <motion.div
           ref={pinContainerRef}
+          initial={{ opacity: 0, y: 28, scale: 0.985 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-[28px] sm:rounded-[36px] bg-[#1b222a] text-[#f5f4f1] px-6 sm:px-12 lg:px-16 py-8 sm:py-10 lg:py-12 overflow-hidden lg:h-[660px] flex items-center"
         >
           <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -205,7 +209,13 @@ export default function ContiantSections() {
             </div>
 
             {/* Right Column: Centered & Evenly Distributed Headline + Live Focus Card */}
-            <div className="lg:col-span-6 lg:-mt-4 flex flex-col justify-center space-y-6">
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 lg:-mt-4 flex flex-col justify-center space-y-6"
+            >
               <div className="space-y-4">
                 <div className="text-xs font-mono text-[#60a5fa] tracking-wider uppercase">
                   0{activeIndex + 1} / 0{USP_CARDS.length} · {activeCard.title}
@@ -261,10 +271,10 @@ export default function ContiantSections() {
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
 
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

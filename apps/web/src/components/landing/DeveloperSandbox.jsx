@@ -100,7 +100,13 @@ export default function ContiantTerminal() {
         className="relative bg-[#1e1d18] text-[#dfdedb] dg-dark-grid py-20 lg:py-28 border-t border-[#dfdedb]/10"
       >
         <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="max-w-2xl mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-2xl mb-12"
+          >
             <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#60a5fa] mb-3">
               Developer Sandbox
             </div>
@@ -110,9 +116,17 @@ export default function ContiantTerminal() {
             <p className="text-base sm:text-lg text-[#9e9d99] leading-[1.6]">
               Drop <code className="text-sm font-mono bg-[#282721] px-2 py-0.5 rounded text-[#dfdedb] border border-[#dfdedb]/10">.github/workflows/deployguard.yml</code> into your repository and inspect live check runs below.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="flex flex-wrap gap-2 mb-6" role="tablist" aria-label="Developer sandbox views">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap gap-2 mb-6"
+            role="tablist"
+            aria-label="Developer sandbox views"
+          >
             {TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -139,9 +153,15 @@ export default function ContiantTerminal() {
                 </button>
               );
             })}
-          </div>
+          </motion.div>
 
-          <div className="rounded-2xl bg-[#151410] border border-[#dfdedb]/14 overflow-hidden shadow-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl bg-[#151410] border border-[#dfdedb]/14 overflow-hidden shadow-2xl"
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-[#282721] border-b border-[#dfdedb]/10">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-[#dfdedb]/20" />
@@ -313,7 +333,7 @@ export default function ContiantTerminal() {
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
   );

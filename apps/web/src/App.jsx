@@ -1,12 +1,12 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import Login from './pages/Login';
+import Home from './pages/Home';
 import Dashboard from './pages/Dashboard';
 import RepoDetail from './pages/RepoDetail';
 import Settings from './pages/Settings';
 import AuthCallback from './pages/AuthCallback';
 import Docs from './pages/Docs';
-import Navbar from './components/Navbar';
+import Navbar from './components/ui/Navbar';
 import './index.css';
 
 function PrivateRoute({ children }) {
@@ -43,8 +43,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Login />} />
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Home />} />
         <Route path="/auth/callback" element={<AuthCallback />} />
         <Route
           path="/*"

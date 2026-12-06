@@ -25,3 +25,8 @@ You must operate under Ponytail's minimal-intervention ruleset:
 3. **Output Discipline:**
    - Write clean, production-ready code with no placeholder boilerplate or redundant comments.
    - Conclude every task with a single-line summary of any minimal trade-offs or skipped non-critical edge cases.
+
+## Refactoring & Code Hygiene Skills
+
+- **Untangle Codebase:** Read and apply rules from `.skills/caldo-skills/skills/untangle-codebase/SKILL.md` when asked to refactor, resolve circular dependencies, or eliminate dead code.
+- **Prune Tests:** Read and apply rules from `.skills/caldo-skills/skills/prune-tests/SKILL.md` when reviewing or cleaning the test suite.

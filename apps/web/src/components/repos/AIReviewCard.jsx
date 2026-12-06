@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { api } from '../api';
+import { api } from '../../api';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
 function parseSections(reportText) {

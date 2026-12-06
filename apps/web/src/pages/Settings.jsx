@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { api } from '../api';
 
 function ThresholdField({ label, description, unit, id, value, onChange, min, max, presets }) {
@@ -106,7 +107,12 @@ export default function Settings() {
         <span className="text-[#26251e] font-semibold">thresholds</span>
       </div>
 
-      <div className="pb-5 border-b border-[#26251e]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="pb-5 border-b border-[#26251e]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#26251e] mb-1">
             Quality Gate Thresholds
@@ -119,7 +125,7 @@ export default function Settings() {
         <Link to={`/repo/${owner}/${name}`} className="dg-btn dg-btn-secondary text-xs min-h-[40px] self-start">
           ← Back to repo
         </Link>
-      </div>
+      </motion.div>
 
       {loading ? (
         <div className="space-y-4">
@@ -132,7 +138,12 @@ export default function Settings() {
         </div>
       ) : (
         <form onSubmit={handleSave} className="space-y-5">
-          <div className="dg-card p-6 relative overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="dg-card p-6 relative overflow-hidden"
+          >
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#2456d6]" />
             <ThresholdField
               label="Bundle Size Regression Gate"
@@ -145,9 +156,14 @@ export default function Settings() {
               max={100}
               presets={[5, 10, 15, 25]}
             />
-          </div>
+          </motion.div>
 
-          <div className="dg-card p-6 relative overflow-hidden space-y-5">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="dg-card p-6 relative overflow-hidden space-y-5"
+          >
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#0891b2]" />
             <ThresholdField
               label="Database Query Spike Gate"
@@ -180,9 +196,14 @@ export default function Settings() {
                 <div className="w-11 h-6 bg-[#d3d2ce] border border-[#26251e]/20 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#2456d6]" />
               </label>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="dg-card p-6 relative overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="dg-card p-6 relative overflow-hidden"
+          >
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#0fa86e]" />
             <ThresholdField
               label="API Latency Gate (p95 Response Time)"
@@ -195,7 +216,7 @@ export default function Settings() {
               max={200}
               presets={[25, 50, 100, 200]}
             />
-          </div>
+          </motion.div>
 
           {error && (
             <div className="p-4 rounded-xl bg-[#d92d20]/10 border border-[#d92d20]/30 text-sm text-[#b42318]">

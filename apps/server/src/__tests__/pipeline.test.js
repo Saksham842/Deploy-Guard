@@ -1,5 +1,5 @@
-/**
- * DeployGuard — End-to-End Pipeline Smoke Test
+﻿/**
+ * DeployGuard â€” End-to-End Pipeline Smoke Test
  *
  * Mocks the complete lifecycle:
  *   1. pull_request.opened -> creates pending Check Run
@@ -7,7 +7,7 @@
  *   3. duplicate workflow_run.completed -> asserts idempotency short-circuit (no duplicate rows or comments)
  */
 
-jest.mock('../src/db', () => ({
+jest.mock('../db', () => ({
   pool:                 { query: jest.fn().mockResolvedValue({ rows: [] }) },
   getOrCreateRepo:      jest.fn(),
   getBaseline:          jest.fn(),
@@ -19,16 +19,16 @@ jest.mock('../src/db', () => ({
   updateRepoSetup:      jest.fn().mockResolvedValue({}),
 }));
 
-jest.mock('../src/analysers/bundle', () => ({
+jest.mock('../analysers/bundle', () => ({
   analyseBundle:    jest.fn(),
   computeChunkDiff: jest.fn().mockReturnValue([]),
 }));
 
-jest.mock('../src/analysers/packageDiff', () => ({
+jest.mock('../analysers/packageDiff', () => ({
   diffPackageJson: jest.fn(),
 }));
 
-jest.mock('../src/nlp/client', () => ({
+jest.mock('../nlp/client', () => ({
   classifyCommits: jest.fn(),
 }));
 
@@ -43,16 +43,16 @@ jest.mock('@octokit/rest', () => ({
   Octokit: jest.fn(),
 }));
 
-jest.mock('../src/utils/groqExplain', () => ({
+jest.mock('../utils/groqExplain', () => ({
   getAIExplanation: jest.fn().mockResolvedValue('Mock AI Explanation'),
   getAISummary:     jest.fn().mockResolvedValue('Mock AI Summary'),
 }));
 
-const db = require('../src/db');
-const { analyseBundle }   = require('../src/analysers/bundle');
-const { diffPackageJson } = require('../src/analysers/packageDiff');
-const { classifyCommits } = require('../src/nlp/client');
-const { handlePR, handleWorkflowRun, createSetupPR } = require('../src/webhook');
+const db = require('../db');
+const { analyseBundle }   = require('../analysers/bundle');
+const { diffPackageJson } = require('../analysers/packageDiff');
+const { classifyCommits } = require('../nlp/client');
+const { handlePR, handleWorkflowRun, createSetupPR } = require('../webhook');
 
 describe('DeployGuard Core Pipeline Smoke Test', () => {
   const MOCK_REPO = {

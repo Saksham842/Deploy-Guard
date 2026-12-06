@@ -1,8 +1,8 @@
-import ContiantHero from '../components/ContiantHero';
-import ContiantSections from '../components/ContiantSections';
-import ContiantTerminal from '../components/ContiantTerminal';
+import Hero from '../components/landing/Hero';
+import FeatureShowcase from '../components/landing/FeatureShowcase';
+import DeveloperSandbox from '../components/landing/DeveloperSandbox';
 
-export default function Login() {
+export default function Home() {
   const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
   function handleLogin() {
@@ -18,9 +18,9 @@ export default function Login() {
 
   return (
     <div className="w-full min-h-screen dg-canvas overflow-x-hidden">
-      <ContiantHero onLogin={handleLogin} onDemoLogin={handleDemoLogin} />
-      <ContiantSections />
-      <ContiantTerminal onLogin={handleLogin} onDemoLogin={handleDemoLogin} />
+      <Hero onLogin={handleLogin} onDemoLogin={handleDemoLogin} />
+      <FeatureShowcase />
+      <DeveloperSandbox />
     </div>
   );
 }

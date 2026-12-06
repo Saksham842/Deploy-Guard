@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { api } from '../api';
-import MetricChart from '../components/MetricChart';
-import CheckRow from '../components/CheckRow';
-import Badge from '../components/Badge';
-import AIReviewCard from '../components/AIReviewCard';
+import MetricChart from '../components/repos/MetricChart';
+import CheckRow from '../components/repos/CheckRow';
+import Badge from '../components/ui/Badge';
+import AIReviewCard from '../components/repos/AIReviewCard';
 
 export default function RepoDetail() {
   const { owner, name } = useParams();
@@ -57,7 +58,12 @@ export default function RepoDetail() {
 
   return (
     <div className="space-y-8">
-      <div className="pb-6 border-b border-[#26251e]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="pb-6 border-b border-[#26251e]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+      >
         <div>
           <div className="flex items-center gap-2 text-xs font-mono text-[#5a5850] mb-1.5">
             <Link to="/dashboard" className="hover:text-[#2456d6] underline">
@@ -89,9 +95,14 @@ export default function RepoDetail() {
             Open on GitHub
           </a>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="grid grid-cols-1 lg:grid-cols-4 gap-6"
+      >
         <div className="lg:col-span-1 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
           <div className="dg-card p-5">
             <div className="text-xs font-mono uppercase text-[#5a5850]">Latest Bundle Size</div>
@@ -152,9 +163,15 @@ export default function RepoDetail() {
             baselineValue={baselineValue}
           />
         </div>
-      </div>
+      </motion.div>
 
-      <div className="dg-card overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="dg-card overflow-hidden"
+      >
         <div className="px-6 py-4 border-b border-[#26251e]/10 flex justify-between items-center bg-[#dfdedb]/50">
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#26251e]">
             Check Execution History
@@ -188,9 +205,16 @@ export default function RepoDetail() {
             </table>
           </div>
         )}
-      </div>
+      </motion.div>
 
-      <AIReviewCard repoId={{ owner, name }} />
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <AIReviewCard repoId={{ owner, name }} />
+      </motion.div>
     </div>
   );
 }

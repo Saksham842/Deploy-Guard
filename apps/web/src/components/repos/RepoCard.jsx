@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import Badge from './Badge';
+import Badge from '../ui/Badge';
 
-function formatRelativeTime(date) {
+export function formatRelativeTime(date) {
   const diffMs = Date.now() - date.getTime();
   const diffSec = Math.floor(diffMs / 1000);
   const diffMin = Math.floor(diffSec / 60);

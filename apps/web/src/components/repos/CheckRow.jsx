@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Badge from './Badge';
+import Badge from '../ui/Badge';
 
 export default function CheckRow({ check, owner, name }) {
   const [expanded, setExpanded] = useState(false);

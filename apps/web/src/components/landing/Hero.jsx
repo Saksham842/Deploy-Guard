@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
-import GsapMagnetic from './GsapMagnetic';
+import GsapMagnetic from '../ui/GsapMagnetic';
 
 const HEADLINES = [
   'Ship faster',
@@ -148,7 +148,12 @@ export default function ContiantHero({ onLogin }) {
       className="relative bg-[#fafbfc] text-[#26251e] min-h-[100svh] flex flex-col justify-between overflow-hidden"
     >
       {/* ── Contiant Top Bar ───────────────────────────────────── */}
-      <div className="relative z-40 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-5 pb-3 flex items-center justify-between">
+      <motion.div
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-40 w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-5 pb-3 flex items-center justify-between"
+      >
         <Link to="/" className="flex items-center gap-2.5 no-underline group min-h-[44px]">
           <div className="w-9 h-9 rounded-full bg-[#26251e] flex items-center justify-center transition-transform duration-150 group-hover:scale-105">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#dfdedb" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -180,7 +185,7 @@ export default function ContiantHero({ onLogin }) {
         >
           {mobileMenuOpen ? 'Close' : 'Menu'}
         </button>
-      </div>
+      </motion.div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
@@ -206,7 +211,12 @@ export default function ContiantHero({ onLogin }) {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
           {/* Left Column: Larger Rotating H1 + Double-Stroke Underline + Single Primary CTA */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
             <h1 className="text-[42px] sm:text-[52px] lg:text-[58px] font-normal leading-[1.08] tracking-[-0.04em] text-[#26251e]">
               <span className="block h-[50px] sm:h-[60px] lg:h-[66px] overflow-hidden relative">
                 <AnimatePresence mode="wait">
@@ -261,7 +271,7 @@ export default function ContiantHero({ onLogin }) {
                 </button>
               </GsapMagnetic>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Evenly Centered 3D Tilted Isometric 5-Card Flow */}
           <div
@@ -418,7 +428,12 @@ export default function ContiantHero({ onLogin }) {
       </div>
 
       {/* ── Contiant Bottom Marquee Bar ────────────────────────── */}
-      <div className="relative z-10 w-full border-t border-[#26251e]/8 bg-[#f1f3f5]/75 py-4 overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full border-t border-[#26251e]/8 bg-[#f1f3f5]/75 py-4 overflow-hidden"
+      >
         <div className="w-full max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="text-sm sm:text-[15px] font-medium text-[#5a5850] shrink-0 sm:pr-6 sm:border-r sm:border-[#26251e]/15">
             Zero code leaves your runner
@@ -438,7 +453,7 @@ export default function ContiantHero({ onLogin }) {
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </header>
   );
 }
